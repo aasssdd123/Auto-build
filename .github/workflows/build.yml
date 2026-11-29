@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - run: |
+          unzip -q chieu2222-autobuild-standalone-source.zip
+          cd chieu2222-autobuild
+          gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar
+          path: chieu2222-autobuild/build/libs/chieu2222-autobuild-2.0.0.jar
